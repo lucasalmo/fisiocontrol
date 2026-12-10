@@ -68,6 +68,19 @@ d("database integration", async () => {
     expect(reopened?.completedAt).toBeNull();
   });
 
+  it("closes the gap in global numbers when a session is deleted", async () => {
+    const cycle = (await cycles.getCurrentCycle())!;
+    const x = await sessions.createSession({ cycleId: cycle.id, sessionDate: "2026-04-09", status: "pending" });
+    const y = await sessions.createSession({ cycleId: cycle.id, sessionDate: "2026-04-10", status: "pending" });
+    const before = (await sessions.getSession(y))!.globalNumber!;
+    await sessions.deleteSession(x);
+    expect((await sessions.getSession(y))?.globalNumber).toBe(before - 1);
+    const { total } = await sessions.listSessions();
+    const all = await sessions.listSessions({ sort: "desc" });
+    expect(all.items[0].globalNumber).toBe(total);
+    await sessions.deleteSession(y);
+  });
+
   it("accepts up to 43 sessions in a default 40-session cycle", async () => {
     const c = await cycles.registerPayment({ paymentDate: "2026-04-20", baseLimit: 40 });
     const created = await cycles.getCycle(c.id);

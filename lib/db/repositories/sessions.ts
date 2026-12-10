@@ -188,7 +188,7 @@ async function resolveNumber(tx: Queryable, cycleId: number, requested: number |
   return number;
 }
 
-/** Global numbers are assigned once, sequentially, and never renumbered. */
+/** Global numbers are assigned sequentially; deleting a session closes the gap. */
 export async function nextGlobalNumber(tx: Queryable): Promise<number> {
   await tx.query(`SELECT pg_advisory_xact_lock(727202)`);
   const { rows } = await tx.query<{ next: number }>(
@@ -266,7 +266,29 @@ export async function setSessionStatus(id: number, status: SessionStatus): Promi
   if (!rowCount) throw new UserFacingError("Sessão não encontrada.");
 }
 
+/**
+ * Closes gaps in the global numbering so the highest number always matches
+ * the session count. Numbers are moved out of the way first because the
+ * UNIQUE constraint is checked row by row.
+ */
+export async function compactGlobalNumbers(tx: Queryable): Promise<void> {
+  await tx.query(`SELECT pg_advisory_xact_lock(727202)`);
+  const ranked = `SELECT id, global_number, ROW_NUMBER() OVER (ORDER BY global_number)::int AS rn
+                    FROM sessions WHERE global_number IS NOT NULL`;
+  await tx.query(
+    `UPDATE sessions s SET global_number = s.global_number + 1000000
+       FROM (${ranked}) r WHERE s.id = r.id AND r.global_number <> r.rn`,
+  );
+  await tx.query(
+    `UPDATE sessions s SET global_number = r.rn
+       FROM (${ranked}) r WHERE s.id = r.id AND r.global_number <> r.rn`,
+  );
+}
+
 export async function deleteSession(id: number): Promise<void> {
-  const { rowCount } = await db.query(`DELETE FROM sessions WHERE id = $1`, [id]);
-  if (!rowCount) throw new UserFacingError("Sessão não encontrada.");
+  await withTransaction(async (tx) => {
+    const { rowCount } = await tx.query(`DELETE FROM sessions WHERE id = $1`, [id]);
+    if (!rowCount) throw new UserFacingError("Sessão não encontrada.");
+    await compactGlobalNumbers(tx);
+  });
 }
