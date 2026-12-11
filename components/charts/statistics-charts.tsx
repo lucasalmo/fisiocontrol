@@ -213,6 +213,8 @@ export function RankingBarChart({
   showShare?: boolean;
 }) {
   const height = Math.max(160, data.length * 30 + 20);
+  // Fit the label column to the longest name so short labels (weekdays) do not waste width on phones.
+  const labelWidth = Math.min(130, Math.max(40, Math.max(0, ...data.map((d) => d.name.length)) * 7 + 12));
   return (
     <ChartCard
       title={title}
@@ -227,7 +229,7 @@ export function RankingBarChart({
       <ResponsiveContainer>
         <BarChart data={data} layout="vertical" margin={{ top: 0, right: 32, left: 8, bottom: 0 }} barCategoryGap="20%">
           <XAxis type="number" hide allowDecimals={false} />
-          <YAxis type="category" dataKey="name" width={130} {...AXIS} tick={{ fill: "var(--text-2)", fontSize: 12 }} />
+          <YAxis type="category" dataKey="name" width={labelWidth} {...AXIS} tick={{ fill: "var(--text-2)", fontSize: 12 }} />
           <Tooltip cursor={{ fill: "var(--surface-hover)" }} content={(p) => <ChartTooltip active={p.active} payload={p.payload} label={p.label} />} />
           <Bar
             dataKey="count"

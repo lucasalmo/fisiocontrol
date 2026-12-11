@@ -63,7 +63,7 @@ export function ThemeToggle() {
           aria-label={label}
           title={label}
           onClick={() => applyTheme(value)}
-          className={`rounded-md p-1.5 transition-colors ${
+          className={`rounded-md p-1.5 transition-colors pointer-coarse:p-2.5 ${
             theme === value ? "bg-surface text-fg shadow-xs" : "text-fg-3 hover:text-fg"
           }`}
         >

@@ -9,7 +9,7 @@ import type { Bonus, Cycle } from "@/types/domain";
 import type { FormOptions } from "@/types/options";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Dialog } from "@/components/ui/dialog";
-import { Badge, Button, Card } from "@/components/ui/primitives";
+import { Badge, Button, Card, iconButtonClass } from "@/components/ui/primitives";
 import { BonusForm } from "./bonus-form";
 import { CycleProgress } from "./cycle-progress";
 import { PaymentForm } from "./payment-form";
@@ -84,7 +84,7 @@ export function CycleCard({
                 </div>
                 <button
                   onClick={() => setDeletingBonus(b)}
-                  className="rounded-md p-1.5 text-fg-3 hover:bg-danger-soft hover:text-danger-strong"
+                  className={iconButtonClass("danger")}
                   aria-label={`Remover bônus de ${b.quantity} sessões`}
                 >
                   <Trash2 className="size-4" />

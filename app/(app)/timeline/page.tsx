@@ -50,7 +50,7 @@ async function TimelineContent({ searchParams }: { searchParams: PageProps<"/tim
                 return (
                   <label
                     key={k}
-                    className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-border px-2 py-1 text-[13px] text-fg-2 has-checked:border-accent has-checked:bg-accent-soft has-checked:text-accent-text"
+                    className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-border px-2 py-1 text-[13px] text-fg-2 pointer-coarse:py-2 has-checked:border-accent has-checked:bg-accent-soft has-checked:text-accent-text"
                   >
                     <input type="checkbox" name="kind" value={k} defaultChecked={kinds.includes(k)} className="sr-only" />
                     <Icon className="size-3.5" aria-hidden />

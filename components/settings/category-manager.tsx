@@ -8,7 +8,7 @@ import { formatDateBR } from "@/lib/dates/format";
 import type { Category } from "@/types/domain";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Dialog } from "@/components/ui/dialog";
-import { Badge, Button, Field, Input } from "@/components/ui/primitives";
+import { Badge, Button, Field, Input, iconButtonClass } from "@/components/ui/primitives";
 
 function CategoryForm({ category, onDone }: { category?: Category; onDone: () => void }) {
   const { pending, run } = useAction();
@@ -65,13 +65,13 @@ export function CategoryManager({ categories }: { categories: Category[] }) {
               </p>
             </div>
             <div className="flex gap-0.5">
-              <button onClick={() => setEditing(c)} className="rounded-md p-1.5 text-fg-3 hover:bg-surface-hover hover:text-fg" aria-label={`Editar ${c.name}`}>
+              <button onClick={() => setEditing(c)} className={iconButtonClass()} aria-label={`Editar ${c.name}`}>
                 <Pencil className="size-4" />
               </button>
               <button
                 onClick={() => run(() => setCategoryActiveAction(c.id, !c.active))}
                 disabled={pending}
-                className="rounded-md p-1.5 text-fg-3 hover:bg-surface-hover hover:text-fg"
+                className={iconButtonClass()}
                 aria-label={c.active ? `Desativar ${c.name}` : `Reativar ${c.name}`}
                 title={c.active ? "Desativar" : "Reativar"}
               >
@@ -80,7 +80,7 @@ export function CategoryManager({ categories }: { categories: Category[] }) {
               {c.usageCount === 0 ? (
                 <button
                   onClick={() => setDeleting(c)}
-                  className="rounded-md p-1.5 text-fg-3 hover:bg-danger-soft hover:text-danger-strong"
+                  className={iconButtonClass("danger")}
                   aria-label={`Excluir ${c.name}`}
                   title="Excluir (sem uso)"
                 >

@@ -55,7 +55,7 @@ export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
             onClick={onNavigate}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-sm transition-colors",
+              "flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-sm transition-colors pointer-coarse:py-2.5",
               active ? "bg-surface-hover font-medium text-fg" : "text-fg-2 hover:bg-surface-hover hover:text-fg",
             )}
           >
@@ -75,7 +75,7 @@ export function SidebarFooter() {
       <form action={logoutAction}>
         <button
           type="submit"
-          className="flex items-center gap-1.5 rounded-md px-2 py-1.5 text-[13px] text-fg-3 hover:bg-surface-hover hover:text-fg"
+          className="flex items-center gap-1.5 rounded-md px-2 py-1.5 text-[13px] text-fg-3 pointer-coarse:py-2.5 hover:bg-surface-hover hover:text-fg"
         >
           <LogOut className="size-3.5" aria-hidden />
           Sair

@@ -4,6 +4,7 @@ import { Check, Pencil, RotateCcw, Trash2 } from "lucide-react";
 import type { Session } from "@/types/domain";
 import { formatDateWithWeekday } from "@/lib/dates/format";
 import { cn } from "@/lib/utils/text";
+import { iconButtonClass } from "@/components/ui/primitives";
 import { SessionTypeBadge } from "./session-type-badge";
 
 export function SessionCard({
@@ -39,7 +40,7 @@ export function SessionCard({
         aria-label={done ? `Reabrir sessão ${session.numberInCycle}` : `Marcar sessão ${session.numberInCycle} como concluída`}
         title={done ? "Reabrir sessão" : "Marcar como concluída"}
         className={cn(
-          "grid size-6 shrink-0 place-items-center rounded-md border transition-colors",
+          "grid size-6 shrink-0 place-items-center rounded-md border transition-colors pointer-coarse:size-8",
           done
             ? "border-transparent bg-success text-white dark:text-black"
             : "border-border-strong text-transparent hover:border-success hover:text-success",
@@ -66,12 +67,12 @@ export function SessionCard({
         </p>
       </div>
       {onEdit || onDelete ? (
-        <div className="flex shrink-0 items-center gap-0.5 sm:opacity-0 sm:transition-opacity sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
+        <div className="flex shrink-0 items-center gap-0.5 transition-opacity pointer-fine:sm:opacity-0 pointer-fine:sm:group-hover:opacity-100 pointer-fine:sm:group-focus-within:opacity-100">
           {done ? (
             <button
               onClick={onToggle}
               disabled={pending}
-              className="rounded-md p-1.5 text-fg-3 hover:bg-surface-hover hover:text-fg"
+              className={iconButtonClass("neutral", "pointer-coarse:hidden")}
               aria-label={`Reabrir sessão ${session.numberInCycle}`}
               title="Reabrir"
             >
@@ -81,7 +82,7 @@ export function SessionCard({
           {onEdit ? (
             <button
               onClick={onEdit}
-              className="rounded-md p-1.5 text-fg-3 hover:bg-surface-hover hover:text-fg"
+              className={iconButtonClass()}
               aria-label={`Editar sessão ${session.numberInCycle}`}
               title="Editar"
             >
@@ -91,7 +92,7 @@ export function SessionCard({
           {onDelete ? (
             <button
               onClick={onDelete}
-              className="rounded-md p-1.5 text-fg-3 hover:bg-danger-soft hover:text-danger-strong"
+              className={iconButtonClass("danger")}
               aria-label={`Excluir sessão ${session.numberInCycle}`}
               title="Excluir"
             >

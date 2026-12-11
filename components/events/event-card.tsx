@@ -8,7 +8,7 @@ import { formatDateWithWeekday } from "@/lib/dates/format";
 import type { TreatmentEvent } from "@/types/domain";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Dialog } from "@/components/ui/dialog";
-import { Badge } from "@/components/ui/primitives";
+import { Badge, iconButtonClass } from "@/components/ui/primitives";
 import { EventForm } from "./event-form";
 import { KIND_META } from "./event-meta";
 
@@ -39,7 +39,7 @@ export function EventCard({ event, isReference }: { event: TreatmentEvent; isRef
           <button
             onClick={() => run(() => setReferenceSurgeryAction(event.id))}
             disabled={pending}
-            className="rounded-md p-1.5 text-fg-3 hover:bg-surface-hover hover:text-fg"
+            className={iconButtonClass()}
             aria-label="Usar como referência do contador"
             title="Usar como referência do contador"
           >
@@ -48,14 +48,14 @@ export function EventCard({ event, isReference }: { event: TreatmentEvent; isRef
         ) : null}
         <button
           onClick={() => setEditing(true)}
-          className="rounded-md p-1.5 text-fg-3 hover:bg-surface-hover hover:text-fg"
+          className={iconButtonClass()}
           aria-label={`Editar ${event.title}`}
         >
           <Pencil className="size-4" />
         </button>
         <button
           onClick={() => setDeleting(true)}
-          className="rounded-md p-1.5 text-fg-3 hover:bg-danger-soft hover:text-danger-strong"
+          className={iconButtonClass("danger")}
           aria-label={`Excluir ${event.title}`}
         >
           <Trash2 className="size-4" />

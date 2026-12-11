@@ -12,9 +12,9 @@ const buttonVariants: Record<ButtonVariant, string> = {
 };
 
 const buttonSizes: Record<ButtonSize, string> = {
-  sm: "h-8 px-2.5 text-[13px] gap-1.5",
-  md: "h-9 px-3.5 text-sm gap-2",
-  icon: "h-8 w-8 justify-center",
+  sm: "h-8 px-2.5 text-[13px] gap-1.5 pointer-coarse:h-9",
+  md: "h-9 px-3.5 text-sm gap-2 pointer-coarse:h-10",
+  icon: "size-8 justify-center pointer-coarse:size-10",
 };
 
 export function buttonClass(variant: ButtonVariant = "secondary", size: ButtonSize = "md", extra?: string) {
@@ -23,6 +23,15 @@ export function buttonClass(variant: ButtonVariant = "secondary", size: ButtonSi
     "disabled:pointer-events-none disabled:opacity-50 whitespace-nowrap",
     buttonVariants[variant],
     buttonSizes[size],
+    extra,
+  );
+}
+
+/** Small icon-only action; grows to a finger-sized target on touch screens. */
+export function iconButtonClass(tone: "neutral" | "danger" = "neutral", extra?: string) {
+  return cn(
+    "inline-grid place-items-center rounded-md p-1.5 text-fg-3 transition-colors pointer-coarse:p-2.5",
+    tone === "danger" ? "hover:bg-danger-soft hover:text-danger-strong" : "hover:bg-surface-hover hover:text-fg",
     extra,
   );
 }
@@ -38,16 +47,16 @@ export function Button({
 }
 
 const fieldBase =
-  "w-full rounded-lg border border-border bg-surface px-3 text-sm text-fg placeholder:text-fg-3 " +
+  "w-full rounded-lg border border-border bg-surface px-3 text-base text-fg sm:text-sm placeholder:text-fg-3 " +
   "transition-colors hover:border-border-strong focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/25 " +
   "disabled:opacity-60 aria-[invalid=true]:border-danger-strong";
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
-  return <input className={cn(fieldBase, "h-9", className)} {...props} />;
+  return <input className={cn(fieldBase, "h-9 pointer-coarse:h-10", className)} {...props} />;
 }
 
 export function Select({ className, ...props }: ComponentProps<"select">) {
-  return <select className={cn(fieldBase, "h-9 pr-8", className)} {...props} />;
+  return <select className={cn(fieldBase, "h-9 pr-8 pointer-coarse:h-10", className)} {...props} />;
 }
 
 export function Textarea({ className, ...props }: ComponentProps<"textarea">) {

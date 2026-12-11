@@ -26,7 +26,7 @@ export function AppHeader() {
           aria-label="Abrir menu"
           aria-expanded={open}
           aria-controls="mobile-nav"
-          className="rounded-lg p-2 text-fg-2 hover:bg-surface-hover"
+          className="-mr-1 rounded-lg p-2 text-fg-2 hover:bg-surface-hover pointer-coarse:p-2.5"
         >
           <Menu className="size-5" />
         </button>
@@ -43,7 +43,7 @@ export function AppHeader() {
           >
             <div className="flex items-center justify-between">
               <Logo />
-              <button onClick={() => setOpen(false)} aria-label="Fechar menu" className="rounded-lg p-2 text-fg-2 hover:bg-surface-hover">
+              <button onClick={() => setOpen(false)} aria-label="Fechar menu" className="-mr-1 rounded-lg p-2 text-fg-2 hover:bg-surface-hover pointer-coarse:p-2.5">
                 <X className="size-5" />
               </button>
             </div>
